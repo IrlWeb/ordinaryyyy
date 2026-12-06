@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Z4 Popout</title>
+    <script src="/tauri-mock.js"></script>
+    <script type="module" crossorigin src="/assets/popout-C9zLztLt.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/popout-bridge-DrwxVmsW.js">
+    <link rel="stylesheet" crossorigin href="/assets/popout-bridge-Clo_V6Dy.css">
+  </head>
+  <body class="popout-body">
+    <div class="app popout-app">
+      <header class="titlebar" data-tauri-drag-region>
+        <div class="titlebar__brand" data-tauri-drag-region>
+          <img class="brand__logo" src="/assets/z4-logo-pm6tywyF.png" alt="Z4" data-tauri-drag-region />
+          <span class="brand__wordmark" data-tauri-drag-region>Z4</span>
+          <span class="popout-title__sep" data-tauri-drag-region>-</span>
+          <span class="popout-title" id="popout-title" data-tauri-drag-region>Script</span>
+        </div>
+        <div class="titlebar__controls">
+          <button class="winbtn" id="win-min" title="Minimize" aria-label="Minimize">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+          </button>
+          <button class="winbtn" id="win-max" title="Maximize" aria-label="Maximize">
+            <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" /></svg>
+          </button>
+          <button class="winbtn winbtn--close" id="win-close" title="Close" aria-label="Close">
+            <svg viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="popout-body-row">
+        <div class="editor popout-editor">
+          <div class="editor__surface" id="monaco-host"></div>
+          <div class="editor__actions">
+            <div class="action-group action-group--primary">
+              <button class="action-btn action-btn--subtle" id="act-execute" title="Execute">
+                <span class="action-btn__icon">
+                  <svg viewBox="0 0 24 24"><polygon points="8 5 19 12 8 19 8 5"/></svg>
+                </span>
+                <span class="action-btn__label">Execute</span>
+              </button>
+            </div>
+            <div class="action-divider"></div>
+            <div class="action-group">
+              <button class="action-btn action-btn--subtle" id="act-copy" type="button" title="Copy editor" aria-label="Copy editor">
+                <span class="action-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></span>
+                <span class="action-btn__label">Copy</span>
+              </button>
+              <button class="action-btn action-btn--subtle" id="act-dock" title="Dock back to main window">
+                <span class="action-btn__icon">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+                </span>
+                <span class="action-btn__label">Dock</span>
+              </button>
+              <button class="action-btn action-btn--subtle" id="act-clear" title="Clear">
+                <span class="action-btn__icon">
+                  <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                </span>
+                <span class="action-btn__label">Clear</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="editor-statusbar" id="editor-statusbar">
+        <nav class="documentation documentation--inline" aria-label="Documentation">
+          <a href="https://luau.org/" target="_blank" rel="noopener noreferrer">Luau<svg class="external-link-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+          <a href="https://create.roblox.com/docs" target="_blank" rel="noopener noreferrer">Roblox<svg class="external-link-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        </nav>
+        <div class="editor-statusbar__group">
+          <span class="editor-statusbar__item" id="editor-status-position">Ln 1, Col 1</span>
+          <span class="editor-statusbar__item" id="editor-status-selection" hidden></span>
+        </div>
+        <div class="editor-statusbar__group">
+          <span class="editor-statusbar__item" id="editor-status-lang">Lua</span>
+          <span class="editor-statusbar__item" id="editor-status-encoding">UTF-8</span>
+          <span class="editor-statusbar__item statusbar__ver" aria-label="Z4 version"></span>
+        </div>
+      </footer>
+
+      <div class="toast" id="toast"></div>
+    </div>
+  </body>
+</html>
