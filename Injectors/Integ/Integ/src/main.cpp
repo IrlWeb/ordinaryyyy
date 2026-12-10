@@ -57,7 +57,14 @@ int main(int argc, char** argv)
     else
         printf("[!] .byfron remap failed continuing anyway\n");
 
-    const size_t count = sizeof(patches) / sizeof(patches[0]);
+    auto groups = GetPatches();
+    std::vector<std::pair<uintptr_t, std::vector<uint8_t>>> patches;
+    for (const Patch& group : groups) {
+        for (uintptr_t rva : group.rvas)
+            patches.emplace_back(rva, group.bytes);
+    }
+
+    const size_t count = patches.size();
 
     std::vector<size_t> order(count);
     std::iota(order.begin(), order.end(), 0);
@@ -67,7 +74,7 @@ int main(int argc, char** argv)
     int applied = 0;
 
     for (size_t index : order) {
-        if (write_bytes(process, module + patches[index].rva, patches[index].bytes))
+        if (write_bytes(process, module + patches[index].first, patches[index].second))
             applied++;
     }
 
