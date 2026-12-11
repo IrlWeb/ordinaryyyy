@@ -29,7 +29,7 @@ static void die(const char* message)
 
 int main(int argc, char** argv)
 {
-    SetConsoleTitleA("integgooner");
+    SetConsoleTitleA("Integ Injector - Latest Version");
 
     DWORD pid = argc > 1 ? (DWORD)strtoul(argv[1], nullptr, 10) : find_process(TARGET_EXE);
     const char* module_dll = (argc > 2 && argv[2] && argv[2][0]) ? argv[2] : MODULE_DLL;
