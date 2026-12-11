@@ -11,3 +11,4 @@ madium emulator, fully devirt + decrypted + cracked. anyone can skid the whole t
 ## supported ver
 
 `a6be0dc9d0dd480e` rn
+ OUTDATED
